@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --gate-admin: #6d3be4;
+    --gate-editor: #0f766e;
+    --gate-viewer: #5c6b84;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+    /* A faint vertical rule field: the "gate" motif, quiet enough to ignore. */
+    background-image: linear-gradient(
+      to right,
+      rgba(16, 21, 33, 0.035) 1px,
+      transparent 1px
+    );
+    background-size: 96px 100%;
+  }
+
+  *:focus-visible {
+    @apply outline-none ring-2 ring-ink ring-offset-2 ring-offset-paper rounded-[3px];
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .eyebrow {
+    @apply font-mono text-micro uppercase tracking-[0.18em] text-slate2;
+  }
+
+  .panel {
+    @apply bg-card border border-line rounded-lg shadow-panel;
+  }
+
+  .field-label {
+    @apply block font-mono text-micro uppercase tracking-[0.14em] text-slate2 mb-1.5;
+  }
+
+  .field-input {
+    @apply w-full rounded-md border border-line bg-white px-3 py-2.5 text-[0.95rem]
+           placeholder:text-slate2/50 transition
+           focus:border-ink focus:outline-none focus:ring-2 focus:ring-ink/15;
+  }
+
+  .field-input[aria-invalid='true'] {
+    @apply border-danger focus:ring-danger/20;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-2.5
+           font-medium text-[0.9rem] transition disabled:opacity-45 disabled:cursor-not-allowed;
+  }
+
+  .btn-primary {
+    @apply btn bg-ink text-white hover:bg-ink/90 active:translate-y-px;
+  }
+
+  .btn-ghost {
+    @apply btn border border-line bg-white text-ink hover:border-ink/40 hover:bg-paper;
+  }
+
+  .btn-danger {
+    @apply btn border border-danger/30 bg-white text-danger hover:bg-danger hover:text-white;
+  }
+
+  .btn-sm {
+    @apply px-2.5 py-1.5 text-[0.8rem] rounded;
+  }
+
+  /* The clearance chip: a colour-coded left bar plus a monospace role code.
+     One consistent object for "what can this person do", reused everywhere. */
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded border border-line bg-white
+           pl-1.5 pr-2 py-0.5 font-mono text-micro uppercase tracking-[0.1em];
+  }
+
+  .chip-bar {
+    @apply block h-3 w-[3px] rounded-sm;
+  }
+
+  .table-head {
+    @apply font-mono text-micro uppercase tracking-[0.14em] text-slate2 font-medium;
+  }
+}
