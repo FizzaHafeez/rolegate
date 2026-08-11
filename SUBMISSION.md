@@ -4,9 +4,9 @@
 
 | | |
 |---|---|
-| Live app | `https://<your-frontend>.vercel.app` |
-| Live API | `https://<your-api>.onrender.com/api/health` |
-| Repository | `https://github.com/<you>/rolegate` |
+| Live app | `https://rolegate-j6qm.vercel.app` |
+| Live API | `https://rolegate-two.vercel.app/api/health` |
+| Repository | `https://github.com/FizzaHafeez/rolegate` |
 
 ## Demo accounts
 

@@ -13,9 +13,9 @@ Built for the Khizex Full-Stack Internship, Week 6.
 
 | | |
 |---|---|
-| **App** | `https://<your-frontend>.vercel.app` — fill in after deploying |
-| **API** | `https://<your-api>.onrender.com/api/health` — fill in after deploying |
-| **Repo** | `https://github.com/<you>/rolegate` |
+| **App** | `https://rolegate-j6qm.vercel.app` — fill in after deploying |
+| **API** | `https://rolegate-two.vercel.app/api/health` — fill in after deploying |
+| **Repo** | `https://github.com/FizzaHafeez/rolegate` |
 
 Until those are filled in, the fastest way to see it running is
 `npm run dev:memory` (see [Running it locally](#running-it-locally)) — it needs no
