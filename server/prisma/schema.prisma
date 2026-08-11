@@ -1,0 +1,108 @@
+// RoleGate — data model
+// Roles and account status live on the User row; they are the single source of
+// truth for every authorization decision. Nothing the client sends can write here
+// except through the dedicated admin endpoints.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  EDITOR
+  VIEWER
+}
+
+enum AccountStatus {
+  ACTIVE
+  INACTIVE
+}
+
+model User {
+  id           String        @id @default(uuid())
+  name         String
+  email        String        @unique
+  passwordHash String
+  role         Role          @default(VIEWER)
+  status       AccountStatus @default(ACTIVE)
+
+  // Bumped on password change, role change, deactivation and "log out everywhere".
+  // Access tokens carry the version they were minted with, so a stale token is
+  // rejected on its very next request without waiting for expiry.
+  tokenVersion Int      @default(0)
+  lastLoginAt  DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  sessions      Session[]
+  documents     Document[]
+  auditsMade    AuditLog[] @relation("AuditActor")
+  auditsAbout   AuditLog[] @relation("AuditTarget")
+
+  @@index([role])
+  @@index([status])
+  @@index([createdAt])
+}
+
+model Session {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  // Only the SHA-256 hash of the opaque refresh token is stored. A database leak
+  // does not hand an attacker usable refresh tokens.
+  tokenHash String   @unique
+  userAgent String?
+  ip        String?
+
+  expiresAt DateTime
+  revokedAt DateTime?
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model Document {
+  id        String   @id @default(uuid())
+  title     String
+  body      String
+  ownerId   String
+  owner     User     @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([ownerId])
+  @@index([createdAt])
+}
+
+enum AuditAction {
+  USER_REGISTERED
+  USER_LOGIN
+  USER_LOGOUT
+  ROLE_CHANGED
+  STATUS_CHANGED
+  USER_DELETED
+  ACCESS_DENIED
+}
+
+model AuditLog {
+  id       String      @id @default(uuid())
+  action   AuditAction
+  actorId  String?
+  actor    User?       @relation("AuditActor", fields: [actorId], references: [id], onDelete: SetNull)
+  targetId String?
+  target   User?       @relation("AuditTarget", fields: [targetId], references: [id], onDelete: SetNull)
+  detail   Json?
+  ip       String?
+  createdAt DateTime   @default(now())
+
+  @@index([createdAt])
+  @@index([actorId])
+}

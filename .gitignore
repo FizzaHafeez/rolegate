@@ -1,0 +1,39 @@
+# Secrets — never commit these
+.env
+.env.local
+.env.*.local
+*.pem
+
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Build output
+dist/
+build/
+.vite/
+client/dist/
+
+# Prisma generated client
+server/generated/
+server/prisma/*.db
+server/prisma/*.db-journal
+
+# Logs
+*.log
+npm-debug.log*
+yarn-error.log*
+.npm/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Platform
+.vercel
+.netlify
+.render
+coverage/

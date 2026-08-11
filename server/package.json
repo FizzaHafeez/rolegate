@@ -1,0 +1,46 @@
+{
+  "name": "rolegate-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "RoleGate API \u2014 server-enforced role-based access control",
+  "main": "src/index.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "prisma": {
+    "seed": "node prisma/seed.js"
+  },
+  "scripts": {
+    "dev": "node --watch src/index.js",
+    "start": "node src/index.js",
+    "build": "prisma generate",
+    "postinstall": "prisma generate",
+    "db:push": "prisma db push",
+    "db:migrate": "prisma migrate dev",
+    "db:deploy": "prisma migrate deploy",
+    "db:seed": "node prisma/seed.js",
+    "db:studio": "prisma studio",
+    "verify:rbac": "node scripts/verify-rbac.mjs",
+    "test:rbac": "node --test scripts/test-rbac-unit.mjs tests/*.test.js",
+    "dev:memory": "DB_DRIVER=memory node --watch src/index.js",
+    "test": "node --test tests/*.test.js",
+    "test:unit": "node --test scripts/test-rbac-unit.mjs"
+  },
+  "dependencies": {
+    "@prisma/client": "^5.22.0",
+    "bcryptjs": "^2.4.3",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.4.1",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "morgan": "^1.10.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "prisma": "^5.22.0"
+  }
+}
